@@ -29,6 +29,9 @@ func machine_on_collided(_node: Node2D) -> void:
 func machine_on_mode_changed(_mode: GameMode.MachineGameMode):
 	# Virtual function to be overloaded
 	pass
+	
+func machine_get_preview_texture() -> Texture2D:
+	return sprite.sprite_frames.get_frame_texture("idle", 0)
 
 func _ready() -> void:
 	print(sprite.animation)

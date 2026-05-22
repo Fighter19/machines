@@ -10,13 +10,22 @@ enum MachineGameMode
 var current_mode: MachineGameMode = MachineGameMode.PLAY
 @export var game_mode_button: = Button
 @export var game_mode_label: = Label
+@onready var texture_rect_edit := $CanvasLayer/HBoxContainer/ButtonEdit/CenterContainer/TextureRectEdit
+@onready var texture_rect_play := $CanvasLayer/HBoxContainer/ButtonEdit/CenterContainer/TextureRectPlay
+@onready var bubble := $CanvasLayer/HBoxContainer/ButtonEdit/CenterContainer/Bubble
 
 # Synchronize UI with state
 func update_mode():
 	if current_mode == MachineGameMode.PLAY:
 		game_mode_label.text = "Mode: Play"
+		texture_rect_play.visible = false
+		texture_rect_edit.visible = true
 	else:
 		game_mode_label.text = "Mode: Edit"
+		
+		texture_rect_edit.visible = false
+		texture_rect_play.visible = true
+	bubble.play("pop", 2.0)
 
 func notify_children(base: Node, new_mode: MachineGameMode):
 	for child in base.get_children():
