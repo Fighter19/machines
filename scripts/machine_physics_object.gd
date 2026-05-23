@@ -87,3 +87,7 @@ func _process(_delta: float) -> void:
 
 	if !Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		is_grabbed = false
+
+func _ready() -> void:
+	edit_position = position
+	print("Position" + str(edit_position))

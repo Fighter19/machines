@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://bxrjkx8lfwyho"]
 
 [ext_resource type="PackedScene" uid="uid://dbuawikin6djx" path="res://scenes/eraser.tscn" id="2_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://i4ni7f5u85c4" path="res://scenes/marble.tscn" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://bwxpwj8nrum" path="res://scripts/machine_physics_object.gd" id="3_choun"]
 [ext_resource type="Script" uid="uid://uoodueoyb0h7" path="res://scripts/game_mode.gd" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://be5ylr76a3g8b" path="res://sprites/machines/marble_light_blue.png" id="4_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://q3cts48ahtja" path="res://sprites/machines/glare.png" id="5_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://b3pl5wwhfnvf3" path="res://sprites/karriertes_papier.png" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://c711r5n20oil8" path="res://sprites/ui/inventory.png" id="5_tefeu"]
 [ext_resource type="Texture2D" uid="uid://c6ij5dpp0xbcs" path="res://sprites/ui/Button_Play.png" id="6_tefeu"]
 [ext_resource type="Texture2D" uid="uid://btyxj2ycxeaax" path="res://sprites/ui/Button_Edit.png" id="6_tipki"]
 [ext_resource type="Texture2D" uid="uid://dq2h50x7dsdyl" path="res://sprites/ui/bubble.png" id="7_o6xl0"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_o5qli"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0wfyh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_tbgi4"]
 font_color = Color(0, 0, 0, 1)
@@ -87,7 +93,44 @@ metadata/_edit_use_anchors_ = true
 [node name="Node" parent="." unique_id=1564238713 instance=ExtResource("2_jyhfs")]
 position = Vector2(3, -34)
 
-[node name="Marble" parent="." unique_id=963918236 instance=ExtResource("2_sugp2")]
+[node name="Marble" type="Node" parent="." unique_id=963918236]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Marble" unique_id=1368098340]
+position = Vector2(559, 238)
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_o5qli")
+contact_monitor = true
+max_contacts_reported = 5
+linear_velocity = Vector2(15, 0)
+script = ExtResource("3_choun")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Marble/RigidBody2D" unique_id=11888273]
+shape = SubResource("CircleShape2D_0wfyh")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Marble/RigidBody2D/CollisionShape2D" unique_id=1931262131]
+scale = Vector2(0.355, 0.355)
+remote_path = NodePath("../../../Node2D/Sprite2D")
+
+[node name="RemoteTransform2D2" type="RemoteTransform2D" parent="Marble/RigidBody2D/CollisionShape2D" unique_id=1961678086]
+position = Vector2(0, 1.9073486e-06)
+scale = Vector2(0.355, 0.355)
+remote_path = NodePath("../../../Node2D/Node2D")
+update_rotation = false
+
+[node name="Node2D" type="Node2D" parent="Marble" unique_id=414763143]
+position = Vector2(573, 228)
+scale = Vector2(0.355, 0.355)
+
+[node name="Sprite2D" type="Sprite2D" parent="Marble/Node2D" unique_id=1497384862]
+position = Vector2(-39.436523, 28.169006)
+texture = ExtResource("4_ya4ey")
+
+[node name="Node2D" type="Node2D" parent="Marble/Node2D" unique_id=1089792930]
+position = Vector2(-39.436523, 28.169006)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Marble/Node2D/Node2D" unique_id=1809714514]
+position = Vector2(8.451, -19.718)
+texture = ExtResource("5_eb6dy")
 
 [node name="GameModeController" type="Node" parent="." unique_id=1651082934 node_paths=PackedStringArray("game_mode_button", "game_mode_label")]
 script = ExtResource("4_jyhfs")
@@ -201,5 +244,9 @@ use_top_left = true
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_o6xl0")
 
+[connection signal="body_entered" from="Marble/RigidBody2D" to="Marble/RigidBody2D" method="_on_body_entered"]
+[connection signal="input_event" from="Marble/RigidBody2D" to="Marble/RigidBody2D" method="_on_input_event"]
+[connection signal="mouse_entered" from="Marble/RigidBody2D" to="Marble/RigidBody2D" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Marble/RigidBody2D" to="Marble/RigidBody2D" method="_on_mouse_exited"]
 [connection signal="pressed" from="GameModeController/CanvasLayer/HBoxContainer/ButtonEdit" to="GameModeController" method="_on_button_edit_pressed"]
 [connection signal="toggled" from="GameModeController/CanvasLayer/HBoxContainer/ButtonEdit" to="GameModeController" method="_on_button_toggled"]
